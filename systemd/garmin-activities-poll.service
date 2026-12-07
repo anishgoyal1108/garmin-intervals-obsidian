@@ -1,0 +1,12 @@
+[Unit]
+Description=Garmin Connect watch activities → vault (garmin-connect MCP, read-only)
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Garmin through the GARMIN_MCP launcher; on news it runs daily-metrics-sync --activities-only itself
+EnvironmentFile=-%h/.config/garmin-intervals-obsidian/env
+Environment=npm_config_loglevel=warn npm_config_update_notifier=false
+ExecStart=%h/.local/bin/garmin-activities-poll.py
+TimeoutStartSec=5min
+Nice=10

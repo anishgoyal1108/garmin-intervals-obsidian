@@ -1,0 +1,9 @@
+[Unit]
+Description=Garmin watch activities every 5 min (one Garmin request each; don't go lower)
+
+[Timer]
+OnBootSec=3m
+OnUnitActiveSec=5min
+
+[Install]
+WantedBy=timers.target
